@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Umuhire Fabrice | Full-Stack Developer Portfolio</title>
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins + Inter + Fira Code -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lightbox CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
+    <!-- AOS Library for scroll animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.2s ease, border-color 0.2s, transform 0.2s;
+        }
+
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --accent: #3b82f6;
+            --accent-glow: #60a5fa;
+            --accent-dark: #1e40af;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-md: 0 10px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.02);
+            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.1);
+            --navbar-bg: rgba(255,255,255,0.98);
+            --progress-bg: #e2e8f0;
+            --tag-bg: #eef2ff;
+        }
+
+        body.dark {
+            --bg-primary: #0b1120;
+            --bg-secondary: #111827;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --card-bg: #1e293b;
+            --border: #334155;
+            --navbar-bg: rgba(15,23,42,0.96);
+            --progress-bg: #1f2a3e;
+            --tag-bg: #2d3a4e;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.8rem;
+        }
+
+        /* premium navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--navbar-bg);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            padding: 0.9rem 0;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--accent);
+            transition: 0.2s;
+        }
+        .nav-links a:hover:after, .nav-links a.active:after { width: 100%; }
+        .nav-links a:hover { color: var(--accent); }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--accent);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 30px;
+            cursor: pointer;
+            z-index: 1100;
+            color: white;
+            font-size: 1.4rem;
+            box-shadow: var(--shadow-md);
+            transition: 0.2s;
+        }
+        .theme-toggle:hover { transform: scale(1.05); background: var(--accent-dark); }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 6rem;
+            right: 2rem;
+            background: var(--accent);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            z-index: 1100;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s;
+            box-shadow: var(--shadow-sm);
+        }
+        .back-to-top.show { opacity: 1; visibility: visible; }
+
+        section {
+            padding: 5.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 2.5rem;
+            position: relative;
+            display: inline-block;
+            letter-spacing: -0.5px;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 70%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-glow));
+            border-radius: 4px;
+        }
+
+        /* cards */
+        .card {
+            background: var(--card-bg);
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+        .grid-2, .skills-grid, .projects-grid, .services-grid, .gallery-grid, .edu-exp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 2rem;
+        }
+
+        /* skill progress premium */
+        .skill-item {
+            margin-bottom: 1.5rem;
+        }
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .progress-bar {
+            background: var(--progress-bg);
+            border-radius: 20px;
+            height: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #60a5fa);
+            border-radius: 20px;
+            transition: width 1.2s cubic-bezier(0.22, 0.97, 0.36, 1);
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin: 1.5rem 0 2rem;
+        }
+        .filter-btn {
+            background: var(--bg-secondary);
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--accent);
+            color: white;
+            transform: scale(0.98);
+        }
+
+        .project-card .tech-tag {
+            display: inline-block;
+            background: var(--tag-bg);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-right: 0.5rem;
+            color: var(--accent);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 0.8rem;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+        .btn:hover { transform: translateY(-2px); background: var(--accent-dark); }
+
+        /* profile image */
+        .profile-img {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .language-selector {
+            position: fixed;
+            top: 1.2rem;
+            right: 5.5rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 0.4rem 1rem;
+            z-index: 1100;
+            cursor: pointer;
+            font-weight: 500;
+            backdrop-filter: blur(8px);
+            font-size: 0.85rem;
+        }
+
+        /* Loading screen */
+        .loading-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-primary);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            transition: opacity 0.5s;
+        }
+
+        /* responsive */
+        @media (max-width: 768px) {
+            .nav-links { gap: 0.9rem; }
+            .section-title { font-size: 1.8rem; }
+        }
+        .contact-icon { margin-right: 12px; color: var(--accent); width: 24px; }
+    </style>
+</head>
+<body data-lang="en">
+    <div class="loading-screen" id="loadingScreen">
+        <div class="spinner" style="width: 55px; height:55px; border:4px solid var(--border); border-top:4px solid var(--accent); border-radius:50%; animation:spin 0.9s linear infinite;"></div>
+        <p style="margin-top: 1.2rem; font-weight:500;">Loading <span style="color:var(--accent);">Umuhire Fabrice</span> Portfolio...</p>
+    </div>
+
+    <div class="language-selector" id="langSwitcher">
+        <span class="lang-en">🌐 EN</span>
+        <span class="lang-kin">🌍 KIN</span>
+    </div>
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#home" data-i18n="nav_home">Home</a></li>
+                <li><a href="#about" data-i18n="nav_about">About</a></li>
+                <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
+                <li><a href="#education" data-i18n="nav_education">Education</a></li>
+                <li><a href="#experience" data-i18n="nav_exp">Experience</a></li>
+                <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+                <li><a href="#certifications" data-i18n="nav_certs">Certifications</a></li>
+                <li><a href="#services" data-i18n="nav_services">Services</a></li>
+                <li><a href="#gallery" data-i18n="nav_gallery">Gallery</a></li>
+                <li><a href="#testimonials" data-i18n="nav_testi">Testimonials</a></li>
+                <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+    <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></a>
+
+    <main class="container">
+        <!-- Home Section -->
+        <section id="home" style="min-height: 90vh; display: flex; align-items: center;">
+            <div data-aos="fade-up">
+                <img class="profile-img" src="https://randomuser.me/api/portraits/men/45.jpg" alt="Umuhire Fabrice">
+                <h1 style="font-size: 3rem; margin-top: 1rem;">Umuhire Fabrice</h1>
+                <h3 class="typing" id="typingText" style="color: var(--accent);"></h3>
+                <p class="lang-en" style="margin: 1rem 0; max-width: 600px;">Creative full-stack developer building scalable web applications with modern technologies and pixel-perfect designs.</p>
+                <p class="lang-kin" style="margin: 1rem 0;">Umunyamakurikazi w’ikoranabuhanga ukora porogaramu zigezweho n’uburyo bwiza.</p>
+                <div>
+                    <a href="#" id="downloadCVBtn" class="btn"><i class="fas fa-download"></i> <span class="lang-en">Download CV</span><span class="lang-kin">Kurura CV</span></a>
+                    <a href="#contact" class="btn btn-outline"><span class="lang-en">Hire Me</span><span class="lang-kin">Nguhire</span></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About with detailed personal info -->
+        <section id="about">
+            <h2 class="section-title lang-en">About Me</h2><h2 class="section-title lang-kin">Ibyanjye</h2>
+            <div class="grid-2">
+                <div class="card" data-aos="fade-right">
+                    <h3><i class="fas fa-user-astronaut"></i> Biography</h3>
+                    <p class="lang-en">I'm Umuhire Fabrice, a passionate software engineer with 4+ years of hands-on experience in full-stack development. I love crafting interactive experiences and solving real-world problems through elegant code.</p>
+                    <p class="lang-kin">Ndi Umuhire Fabrice, injeniyeri w’ibijyanye na software ufite uburambe bwa myaka 4. Nkunda gukora ibihangano by’ikoranabuhanga n’ibisubizo by’ikigereranyo.</p>
+                    <h3 style="margin-top:1rem"><i class="fas fa-bullseye"></i> Career Objective</h3>
+                    <p class="lang-en">To contribute innovative solutions as a lead developer and continuously evolve in emerging tech stacks.</p>
+                    <p class="lang-kin">Gutanga ibisubizo bishya nk’umuyobozi w’iterambere rya tekinoroji.</p>
+                </div>
+                <div class="card" data-aos="fade-left">
+                    <h3><i class="fas fa-id-card"></i> Personal Info</h3>
+                    <p><i class="fas fa-map-marker-alt contact-icon"></i> Kigali, Rwanda</p>
+                    <p><i class="fas fa-phone-alt contact-icon"></i> +250 788 456 789</p>
+                    <p><i class="fas fa-envelope contact-icon"></i> fabrice.umuhire@dev.rw</p>
+                    <p><i class="fas fa-language contact-icon"></i> <span class="lang-en">Languages:</span><span class="lang-kin">Indimi:</span> Kinyarwanda (Native), English (Fluent), French (Intermediate)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills with percentages and categories -->
+        <section id="skills">
+            <h2 class="section-title">Technical Proficiency</h2>
+            <div class="skills-grid">
+                <div class="card" data-aos="zoom-in"><h3><i class="fab fa-react"></i> Frontend</h3><div id="frontend-skills"></div></div>
+                <div class="card" data-aos="zoom-in"><h3><i class="fas fa-server"></i> Backend</h3><div id="backend-skills"></div></div>
+                <div class="card" data-aos="zoom-in"><h3><i class="fas fa-database"></i> Databases & Tools</h3><div id="tools-skills"></div></div>
+            </div>
+            <div class="animated-statistics" style="margin-top: 2.5rem; display: flex; gap: 2.5rem; flex-wrap: wrap; justify-content: center;">
+                <div class="card" style="text-align:center"><span class="stat-number" data-target="28">0</span><br><span class="lang-en">Projects Delivered</span><span class="lang-kin">Imishinga yujuje</span></div>
+                <div class="card" style="text-align:center"><span class="stat-number" data-target="15">0</span><br><span class="lang-en">Happy Clients</span><span class="lang-kin">Abakiriya bishimiye</span></div>
+                <div class="card" style="text-align:center"><span class="stat-number" data-target="8">0</span><br><span class="lang-en">Technologies Mastered</span><span class="lang-kin">Ubumenyi bw’ikoranabuhanga</span></div>
+            </div>
+        </section>
+
+        <section id="education"><h2 class="section-title">🎓 Education</h2><div class="card" data-aos="fade-up"><h3>University of Kigali</h3><p>Bachelor of Science in Computer Engineering, 2020 - 2024 | First Class Honors (GPA: 4.0)</p><p>Relevant coursework: Data Structures, Web Dev, Cloud Computing</p></div></section>
+        <section id="experience"><h2 class="section-title">💼 Work Experience</h2><div class="card" data-aos="fade-up"><h3>Full-Stack Intern → Junior Dev @ Innovate Rwanda</h3><p><strong>Responsibilities:</strong> Built RESTful APIs using Node.js, optimized frontend components with React, collaborated on agile teams, conducted code reviews. <br> <strong>Skills gained:</strong> Team leadership, DevOps basics, MongoDB aggregation, Tailwind mastery.</p></div></section>
+        
+        <!-- Projects: filtering + search -->
+        <section id="projects">
+            <h2 class="section-title">🚀 Featured Projects</h2>
+            <div class="search-box" style="margin-bottom: 1rem;"><input type="text" id="projectSearch" placeholder="🔍 Search by name or tech..." style="width:100%; padding: 12px 20px; border-radius: 50px; border:1px solid var(--border); background:var(--bg-secondary);"></div>
+            <div class="filter-buttons" id="projectFilters"><button class="filter-btn active" data-filter="all">All</button><button class="filter-btn" data-filter="react">React</button><button class="filter-btn" data-filter="node">Node.js</button><button class="filter-btn" data-filter="php">PHP</button><button class="filter-btn" data-filter="vue">Vue</button></div>
+            <div class="projects-grid" id="projectsGrid"></div>
+        </section>
+
+        <section id="certifications"><h2 class="section-title">📜 Certifications</h2><div class="grid-2"><div class="card" data-aos="flip-left"><img src="https://placehold.co/600x400/3b82f6/white?text=AWS+Certified" style="width:100%; border-radius: 1rem;"><p><strong>AWS Cloud Practitioner</strong> | Amazon Web Services | 2023</p></div><div class="card" data-aos="flip-left"><img src="https://placehold.co/600x400/3b82f6/white?text=MERN+Stack" style="width:100%; border-radius: 1rem;"><p><strong>Full-Stack MERN</strong> | Meta / Coursera | 2024</p></div></div></section>
+        
+        <section id="services"><h2 class="section-title">✨ Services</h2><div class="services-grid"><div class="card"><i class="fas fa-code fa-2x" style="color:var(--accent)"></i><h3>Web Design</h3><p>Modern responsive design</p></div><div class="card"><i class="fab fa-react fa-2x" style="color:var(--accent)"></i><h3>Frontend Dev</h3><p>SPA, animations</p></div><div class="card"><i class="fas fa-cloud-upload-alt fa-2x" style="color:var(--accent)"></i><h3>Deployment & DevOps</h3><p>CI/CD, Vercel, AWS</p></div><div class="card"><i class="fas fa-paintbrush fa-2x" style="color:var(--accent)"></i><h3>UI/UX Consulting</h3><p>Figma to code</p></div></div></section>
+        
+        <section id="gallery"><h2 class="section-title">📸 Gallery</h2><div class="gallery-grid" id="galleryGrid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1.5rem;"></div></section>
+        
+        <section id="testimonials"><h2 class="section-title">🌟 Testimonials</h2><div class="grid-2"><div class="card"><i class="fas fa-chalkboard-teacher fa-2x"></i><p>"Fabrice is exceptionally talented, his problem-solving and code quality are top-tier." — Prof. Mugisha</p></div><div class="card"><i class="fas fa-briefcase fa-2x"></i><p>"Delivered the project ahead of schedule and exceeded our expectations." — Internship Supervisor, TechRwanda</p></div></div></section>
+        
+        <section id="contact"><h2 class="section-title">📬 Contact Me</h2><div class="grid-2"><div class="card"><form id="contactForm"><input type="text" placeholder="Full Name" style="width:100%; margin-bottom:1rem; padding:12px; border-radius:30px; border:1px solid var(--border); background:var(--bg-secondary);"><input type="email" placeholder="Email Address" style="width:100%; margin-bottom:1rem; padding:12px; border-radius:30px;"><input type="text" placeholder="Subject" style="width:100%; margin-bottom:1rem; padding:12px; border-radius:30px;"><textarea rows="4" placeholder="Your Message..." style="width:100%; margin:1rem 0; padding:12px; border-radius:24px;"></textarea><button type="submit" class="btn">Send Message <i class="fas fa-paper-plane"></i></button><div id="formMsg" style="margin-top:12px;"></div></form></div><div class="card"><p><i class="fab fa-whatsapp contact-icon"></i> WhatsApp: <a href="https://wa.me/250788456789" style="color:var(--accent)">+250788456789</a></p><p><i class="fas fa-phone-alt contact-icon"></i> Call: +250 788 456 789</p><p><i class="fas fa-map-marker-alt contact-icon"></i> Kigali Heights, Rwanda</p><div class="social-links" style="margin-top:1.5rem; display:flex; gap:1.5rem;"><a href="#" style="color:var(--accent); font-size:1.8rem;"><i class="fab fa-github"></i></a><a href="#" style="color:var(--accent); font-size:1.8rem;"><i class="fab fa-linkedin"></i></a><a href="#" style="color:var(--accent); font-size:1.8rem;"><i class="fab fa-twitter"></i></a><a href="#" style="color:var(--accent); font-size:1.8rem;"><i class="fab fa-instagram"></i></a></div></div></div></section>
+    </main>
+    <footer style="text-align:center; padding:2rem; border-top:1px solid var(--border);">© 2026 Umuhire Fabrice — Built with passion & modern web tech</footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox-plus-jquery.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // ======================= DATA =======================
+        const skillsDataDetailed = {
+            frontend: [["HTML5", 95], ["CSS3", 90], ["JavaScript", 92], ["React", 88], ["Bootstrap", 85], ["Tailwind CSS", 87]],
+            backend: [["PHP", 80], ["Node.js", 86], ["Express.js", 84]],
+            tools: [["MySQL", 85], ["MongoDB", 79], ["Git/GitHub", 90], ["VS Code", 95], ["Figma", 78], ["Postman", 88]]
+        };
+
+        const projectsData = [
+            { name: "E-Shop Africa", tech: "react", desc: "E-commerce platform with cart & payments", img: "https://placehold.co/600x400/2563eb/white?text=E-Shop+Africa", github: "#", live: "#", tags: ["React","Redux"] },
+            { name: "TaskFlow Manager", tech: "node", desc: "Team productivity tool with realtime updates", img: "https://placehold.co/600x400/1e40af/white?text=TaskFlow", github: "#", live: "#", tags: ["Node.js","Socket.io"] },
+            { name: "School ERP", tech: "php", desc: "Complete management system for schools", img: "https://placehold.co/600x400/0f172a/white?text=School+ERP", github: "#", live: "#", tags: ["PHP","MySQL"] },
+            { name: "Portfolio Hub", tech: "react", desc: "Creative portfolio with 3D animations", img: "https://placehold.co/600x400/3b82f6/white?text=Portfolio+Hub", github: "#", live: "#", tags: ["React","Framer"] },
+            { name: "Real Estate Vue", tech: "vue", desc: "Property listing with vue 3", img: "https://placehold.co/600x400/10b981/white?text=Vue+Estate", github: "#", live: "#", tags: ["Vue","Pinia"] }
+        ];
+
+        const galleryItems = [
+            "https://placehold.co/600x400/3b82f6/white?text=Project+Showcase", "https://placehold.co/600x400/10b981/white?text=Certificate+Ceremony", "https://placehold.co/600x400/f59e0b/white?text=Internship+Team"
+        ];
+
+        // Build skills
+        function buildSkillsPro() {
+            const frontDiv = document.getElementById('frontend-skills');
+            skillsDataDetailed.frontend.forEach(([name, percent]) => {
+                frontDiv.innerHTML += `<div class="skill-item"><div class="skill-name"><span>${name}</span><span>${percent}%</span></div><div class="progress-bar"><div class="progress-fill" data-progress="${percent}"></div></div></div>`;
+            });
+            const backDiv = document.getElementById('backend-skills');
+            skillsDataDetailed.backend.forEach(([name, percent]) => {
+                backDiv.innerHTML += `<div class="skill-item"><div class="skill-name"><span>${name}</span><span>${percent}%</span></div><div class="progress-bar"><div class="progress-fill" data-progress="${percent}"></div></div></div>`;
+            });
+            const toolsDiv = document.getElementById('tools-skills');
+            skillsDataDetailed.tools.forEach(([name, percent]) => {
+                toolsDiv.innerHTML += `<div class="skill-item"><div class="skill-name"><span>${name}</span><span>${percent}%</span></div><div class="progress-bar"><div class="progress-fill" data-progress="${percent}"></div></div></div>`;
+            });
+            animateProgressBars();
+        }
+
+        function animateProgressBars() {
+            document.querySelectorAll('.progress-fill').forEach(bar => {
+                let width = bar.getAttribute('data-progress');
+                bar.style.width = width + '%';
+            });
+        }
+
+        function renderProjects(filter = "all", search = "") {
+            const grid = document.getElementById('projectsGrid');
+            let filtered = projectsData.filter(p => filter === "all" ? true : p.tech === filter);
+            if(search) filtered = filtered.filter(p => p.name.toLowerCase().includes(search.toLowerCase()) || p.desc.toLowerCase().includes(search.toLowerCase()));
+            grid.innerHTML = filtered.map(p => `<div class="card project-card" data-aos="fade-up"><img src="${p.img}" style="width:100%; border-radius: 1rem; height:190px; object-fit:cover;"><h3 style="margin-top:0.8rem;">${p.name}</h3><p>${p.desc}</p><div>${p.tags.map(t => `<span class="tech-tag">${t}</span>`).join('')}</div><div class="project-buttons" style="margin-top:0.8rem;"><a href="${p.github}" class="btn-outline btn" style="padding:0.3rem 1rem;"><i class="fab fa-github"></i> Code</a> <a href="${p.live}" class="btn" style="padding:0.3rem 1rem;">Live Demo</a></div></div>`).join('');
+        }
+        function renderGallery() { 
+            const gal = document.getElementById('galleryGrid');
+            gal.innerHTML = galleryItems.map(url => `<a href="${url}" data-lightbox="gallery"><img src="${url}" style="width:100%; border-radius: 20px; transition:0.2s;"></a>`).join('');
+        }
+
+        // typing effect
+        const roles = ["Full-Stack Developer", "React & Node Expert", "UI/UX Enthusiast", "Open Source Contributor"];
+        let roleIndex = 0, charIndex = 0;
+        function typeEffect() {
+            let current = roles[roleIndex];
+            if (charIndex <= current.length) {
+                document.getElementById("typingText").innerHTML = current.substring(0, charIndex) + '<span class="typing" style="border-right-color:var(--accent);">|</span>';
+                charIndex++;
+                setTimeout(typeEffect, 100);
+            } else { setTimeout(() => { charIndex = 0; roleIndex = (roleIndex+1)%roles.length; typeEffect(); }, 2000); }
+        }
+
+        // stats animate
+        function animateStats() {
+            document.querySelectorAll('.stat-number').forEach(stat => {
+                let target = +stat.getAttribute('data-target');
+                let current = 0;
+                let interval = setInterval(() => {
+                    if(current >= target) clearInterval(interval);
+                    else { current++; stat.innerText = current; }
+                }, 35);
+            });
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                let loadScreen = document.getElementById('loadingScreen');
+                loadScreen.style.opacity = '0';
+                setTimeout(() => loadScreen.style.display = 'none', 400);
+            }, 700);
+            buildSkillsPro();
+            renderProjects();
+            renderGallery();
+            typeEffect();
+            animateStats();
+            AOS.init({ duration: 800, once: true });
+        });
+
+        // filtering and search
+        document.getElementById('projectFilters')?.addEventListener('click', (e) => {
+            if(e.target.classList.contains('filter-btn')) {
+                document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+                renderProjects(e.target.dataset.filter, document.getElementById('projectSearch').value);
+            }
+        });
+        document.getElementById('projectSearch')?.addEventListener('input', (e) => {
+            let active = document.querySelector('.filter-btn.active').dataset.filter;
+            renderProjects(active, e.target.value);
+        });
+        document.getElementById('downloadCVBtn')?.addEventListener('click', (e) => { e.preventDefault(); alert("📄 CV simulation: Umuhire Fabrice_Resume.pdf would be downloaded."); });
+        document.getElementById('contactForm')?.addEventListener('submit', (e) => { e.preventDefault(); document.getElementById('formMsg').innerHTML = "<span style='color:green;'>✓ Message sent! I'll reply soon.</span>"; e.target.reset(); });
+        
+        // back to top + dark mode
+        window.addEventListener('scroll', () => { let btn = document.getElementById('backToTop'); window.scrollY > 600 ? btn.classList.add('show') : btn.classList.remove('show'); });
+        document.getElementById('backToTop').addEventListener('click', (e) => { e.preventDefault(); window.scrollTo({top:0,behavior:'smooth'}); });
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => { document.body.classList.toggle('dark'); localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light'); });
+        if(localStorage.getItem('theme') === 'dark') document.body.classList.add('dark');
+        // language switcher basic
+        const langMap = { "nav_home": {"en":"Home","kin":"Ahabanza"},"nav_about":{"en":"About","kin":"Ibyanjye"},"nav_skills":{"en":"Skills","kin":"Ubuhanga"},"nav_education":{"en":"Education","kin":"Amashuri"},"nav_exp":{"en":"Experience","kin":"Uburambe"},"nav_projects":{"en":"Projects","kin":"Imishinga"},"nav_certs":{"en":"Certifications","kin":"Ibyemezo"},"nav_services":{"en":"Services","kin":"Serivisi"},"nav_gallery":{"en":"Gallery","kin":"Amashusho"},"nav_testi":{"en":"Testimonials","kin":"Ibyababwiye"},"nav_contact":{"en":"Contact","kin":"Twandikire"} };
+        function setLanguage(lang) { document.body.setAttribute('data-lang', lang); document.querySelectorAll('[data-i18n]').forEach(el => { let key = el.getAttribute('data-i18n'); if(langMap[key] && langMap[key][lang]) el.innerText = langMap[key][lang]; }); }
+        document.getElementById('langSwitcher').addEventListener('click', () => { let cur = document.body.getAttribute('data-lang'); setLanguage(cur === 'en' ? 'kin' : 'en'); });
+        setLanguage('en');
+        // smooth navigation
+        document.querySelectorAll('.nav-links a').forEach(anchor => { anchor.addEventListener('click', function(e) { e.preventDefault(); let id = this.getAttribute('href').substring(1); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); }); });
+    </script>
+</body>
+</html>
